@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maintenance Manager</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      .job-card {
+        border: 1px solid #ddd;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 5px;
+      }
+      .controls {
+        margin-bottom: 1rem;
+        padding: 1rem;
+        background: #f4f4f4;
+      }
+      .status-submitted {
+        border-left: 5px solid red;
+      }
+      .status-inprogress {
+        border-left: 5px solid orange;
+      }
+      .status-completed {
+        border-left: 5px solid green;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Maintenance Job Manager</h1>
+
+    <div class="controls">
+      <h3>Add New Job</h3>
+      <input type="text" id="desc" placeholder="Description" required />
+      <input type="text" id="loc" placeholder="Location" required />
+      <select id="priority">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button onclick="addJob()">Submit Job</button>
+    </div>
+
+    <div class="controls">
+      <h3>Actions</h3>
+      <button onclick="loadJobs()">Show All</button>
+      <button onclick="filterJobs('submitted')">Show Submitted</button>
+      <button onclick="filterJobs('in progress')">Show In Progress</button>
+      <button onclick="filterJobs('completed')">Show Completed</button>
+      <br /><br />
+      <label>Batch Update Selected to: </label>
+      <select id="batchStatus">
+        <option value="submitted">Submitted</option>
+        <option value="in progress">In Progress</option>
+        <option value="completed">Completed</option>
+      </select>
+      <button onclick="batchUpdate()">Update Selected</button>
+    </div>
+
+    <div id="jobList"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
